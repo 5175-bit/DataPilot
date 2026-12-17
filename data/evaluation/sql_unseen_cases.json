@@ -1,0 +1,26 @@
+[
+  {
+    "id": "UNSEEN-01",
+    "difficulty": "simple",
+    "question": "统计每种支付方式（payment_type）的支付笔数，按笔数从高到低排序",
+    "gold_sql": "SELECT payment_type, COUNT(*) AS cnt FROM order_payments GROUP BY payment_type ORDER BY cnt DESC"
+  },
+  {
+    "id": "UNSEEN-02",
+    "difficulty": "moderate",
+    "question": "统计各买家州（customer_state）的客户人数（按 customer_id 计数），取前 5 个州按人数降序",
+    "gold_sql": "SELECT customer_state, COUNT(*) AS cnt FROM customers GROUP BY customer_state ORDER BY cnt DESC LIMIT 5"
+  },
+  {
+    "id": "UNSEEN-03",
+    "difficulty": "moderate",
+    "question": "统计各商品中文品类（product_category_name_zh）的商品平均单价（保留两位小数），按平均单价降序取前 5 名",
+    "gold_sql": "SELECT ct.product_category_name_zh AS category, ROUND(AVG(oi.price), 2) AS avg_price FROM order_items oi INNER JOIN products p ON oi.product_id = p.product_id LEFT JOIN category_translation ct ON p.product_category_name = ct.product_category_name GROUP BY ct.product_category_name_zh ORDER BY avg_price DESC LIMIT 5"
+  },
+  {
+    "id": "UNSEEN-04",
+    "difficulty": "challenging",
+    "question": "统计各卖家所在州（seller_state）的 1~2 星差评明细行数，按差评数降序排列",
+    "gold_sql": "SELECT s.seller_state, COUNT(*) AS low_cnt FROM order_items oi INNER JOIN sellers s ON oi.seller_id = s.seller_id INNER JOIN order_reviews r ON oi.order_id = r.order_id WHERE r.review_score <= 2 GROUP BY s.seller_state ORDER BY low_cnt DESC"
+  }
+]

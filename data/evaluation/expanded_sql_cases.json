@@ -1,0 +1,282 @@
+[
+  {
+    "id": "EXT-01",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "各星级评价分别有多少条？输出星级、条数，按星级从小到大。",
+    "gold_sql": "SELECT review_score,COUNT(*) FROM order_reviews GROUP BY review_score ORDER BY review_score"
+  },
+  {
+    "id": "EXT-02",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "统计未填写实际签收时间的订单总数，只返回一个数。",
+    "gold_sql": "SELECT COUNT(*) FROM orders WHERE order_delivered_customer_date IS NULL"
+  },
+  {
+    "id": "EXT-03",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "只看商品明细，返回价格的最小值、最大值、平均值，均保留两位小数。",
+    "gold_sql": "SELECT ROUND(MIN(price),2),ROUND(MAX(price),2),ROUND(AVG(price),2) FROM order_items"
+  },
+  {
+    "id": "EXT-04",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "每种支付方式各收了多少钱？给出支付方式和总金额（两位小数），按支付方式升序。",
+    "gold_sql": "SELECT payment_type,ROUND(SUM(payment_value),2) FROM order_payments GROUP BY payment_type ORDER BY payment_type"
+  },
+  {
+    "id": "EXT-05",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "找出重量超过800克的商品。输出商品编号、名称、重量克数，按重量降序、编号升序。",
+    "gold_sql": "SELECT product_id,product_name,product_weight_g FROM products WHERE product_weight_g>800 ORDER BY product_weight_g DESC, product_id"
+  },
+  {
+    "id": "EXT-06",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "统计各分期期数的信用卡支付记录笔数和平均单笔支付金额，金额保留两位小数。依次输出期数、笔数、均额，按期数升序。",
+    "gold_sql": "SELECT payment_installments,COUNT(*),ROUND(AVG(payment_value),2) FROM order_payments WHERE payment_type='credit_card' GROUP BY payment_installments ORDER BY payment_installments"
+  },
+  {
+    "id": "EXT-07",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "全平台共有多少个去重后的自然人客户？仅输出 customer_unique_id 的去重计数。",
+    "gold_sql": "SELECT COUNT(DISTINCT customer_unique_id) FROM customers"
+  },
+  {
+    "id": "EXT-08",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "统计2026年8月下单且已取消的订单数量，返回一行一列。",
+    "gold_sql": "SELECT COUNT(*) FROM orders WHERE order_status='canceled' AND order_purchase_timestamp>='2026-08-01' AND order_purchase_timestamp<'2026-09-01'"
+  },
+  {
+    "id": "EXT-09",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "按下单月份统计总订单数，输出 YYYY-MM、订单数，按年月升序。",
+    "gold_sql": "SELECT substr(order_purchase_timestamp,1,7),COUNT(*) FROM orders GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": "EXT-10",
+    "kind": "new",
+    "difficulty": "simple",
+    "question": "运费高于50的明细中，销量（按明细行数）最多的三件商品是哪些？返回商品编号、行数，行数降序，平手按编号升序。",
+    "gold_sql": "SELECT product_id,COUNT(*) n FROM order_items WHERE freight_value>50 GROUP BY product_id ORDER BY n DESC,product_id LIMIT 3"
+  },
+  {
+    "id": "EXT-11",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "按卖家统计所有明细中运费占单价超过25%的行数，只保留至少5行的卖家。输出卖家编号、行数，按行数降序，再按编号升序。",
+    "gold_sql": "SELECT seller_id,COUNT(*) n FROM order_items WHERE freight_value*1.0/price>0.25 GROUP BY seller_id HAVING COUNT(*)>=5 ORDER BY n DESC,seller_id"
+  },
+  {
+    "id": "EXT-12",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "统计各买家州的总单数、取消单数和取消率。输出州、总单数、取消单数、0到1的取消率（四位小数），按州升序。",
+    "gold_sql": "SELECT customer_state, COUNT(*), SUM(order_status='canceled'),ROUND(AVG(order_status='canceled'),4) FROM orders JOIN customers USING(customer_id) GROUP BY customer_state ORDER BY customer_state"
+  },
+  {
+    "id": "EXT-13",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "按商品名称统计已签收订单中的平均评分及评价条数。输出商品名、平均评分（两位小数）、条数，按商品名升序。",
+    "gold_sql": "SELECT product_name,ROUND(AVG(review_score),2),COUNT(*) FROM order_items JOIN products USING(product_id) JOIN orders USING(order_id) JOIN order_reviews USING(order_id) WHERE order_delivered_customer_date IS NOT NULL GROUP BY product_name ORDER BY product_name"
+  },
+  {
+    "id": "EXT-14",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "已签收订单中，实际签收恰好等于预计签收时间的订单有多少？这些订单的平均评分是多少？依次返回单数、均分（两位）。",
+    "gold_sql": "SELECT COUNT(*),ROUND(AVG(review_score),2) FROM orders JOIN order_reviews USING(order_id) WHERE order_delivered_customer_date=order_estimated_delivery_date"
+  },
+  {
+    "id": "EXT-15",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "按照卖家所在州计算所有有效履约订单的商品价格合计（不含运费）和运费合计。依次返回州、货款、运费，两项金额保留两位，按州升序。",
+    "gold_sql": "SELECT seller_state,ROUND(SUM(price),2),ROUND(SUM(freight_value),2) FROM sellers JOIN order_items USING(seller_id) JOIN orders USING(order_id) WHERE order_status IN ('delivered','shipped') GROUP BY seller_state ORDER BY seller_state"
+  },
+  {
+    "id": "EXT-16",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "按买家所在州，列出发生过跨州交易（买卖双方州不同）的去重订单数。只返回有跨州交易的买家州及单数，按州升序，不限制订单状态。",
+    "gold_sql": "SELECT customer_state,COUNT(DISTINCT o.order_id) FROM orders o JOIN customers USING(customer_id) JOIN order_items USING(order_id) JOIN sellers USING(seller_id) WHERE customer_state<>seller_state GROUP BY customer_state ORDER BY customer_state"
+  },
+  {
+    "id": "EXT-17",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "统计全部已签收订单的平均配送耗时和最大配送耗时，从下单到签收按天数计算，依次返回两个值，保留两位小数。",
+    "gold_sql": "SELECT ROUND(AVG(julianday(order_delivered_customer_date)-julianday(order_purchase_timestamp)),2),ROUND(MAX(julianday(order_delivered_customer_date)-julianday(order_purchase_timestamp)),2) FROM orders WHERE order_delivered_customer_date IS NOT NULL"
+  },
+  {
+    "id": "EXT-18",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "各卖家已签收订单中，超过预计签收时间3天以上（严格大于3天）的去重订单分别有多少？只列有这类订单的卖家编号和单数，按编号升序。",
+    "gold_sql": "SELECT seller_id, COUNT(DISTINCT order_id) FROM order_items JOIN orders USING(order_id) WHERE julianday(order_delivered_customer_date)-julianday(order_estimated_delivery_date)>3 GROUP BY seller_id ORDER BY seller_id"
+  },
+  {
+    "id": "EXT-19",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "以订单为粒度统计完全没有评价的订单，按订单状态列状态和单数，只列有未评价订单的状态，按状态升序。",
+    "gold_sql": "SELECT order_status, COUNT(*) FROM orders o WHERE NOT EXISTS (SELECT 1 FROM order_reviews r WHERE o.order_id=r.order_id) GROUP BY order_status ORDER BY order_status"
+  },
+  {
+    "id": "EXT-20",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "使用过 voucher 支付的订单中，分别有多少笔订单处于各种状态？按状态升序输出状态、去重订单量，仅返回非零组。",
+    "gold_sql": "SELECT order_status,COUNT(DISTINCT order_id) FROM orders JOIN order_payments USING(order_id) WHERE payment_type='voucher' GROUP BY order_status ORDER BY order_status"
+  },
+  {
+    "id": "EXT-21",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "各支付方式涉及的有评价订单中，差评订单比例是多少？每种方式内订单去重，组合支付可计入不同方式。依次输出方式、已评单数、差评单数、比例（0到1，四位小数），按方式升序。",
+    "gold_sql": "SELECT payment_type, COUNT(DISTINCT order_id),COUNT(DISTINCT CASE WHEN review_score<=2 THEN order_id END),ROUND(1.0*COUNT(DISTINCT CASE WHEN review_score<=2 THEN order_id END)/COUNT(DISTINCT order_id),4) FROM order_payments JOIN order_reviews USING(order_id) GROUP BY payment_type ORDER BY payment_type"
+  },
+  {
+    "id": "EXT-22",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "2026年第三季度下单的已签收订单，按下单月份列出月度平均评分和差评条数。输出年月 YYYY-MM、均分（两位小数）、差评条数，年月升序。",
+    "gold_sql": "SELECT substr(order_purchase_timestamp,1,7),ROUND(AVG(review_score),2),SUM(review_score<=2) FROM orders JOIN order_reviews USING(order_id) WHERE order_delivered_customer_date IS NOT NULL AND order_purchase_timestamp>='2026-07-01' AND order_purchase_timestamp<'2026-10-01' GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": "EXT-23",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "统计每个英文商品品类对应的卖家数量和售出明细行数（仅 delivered 订单）。按英文品类名升序返回英文品类名、去重卖家数、明细行数。",
+    "gold_sql": "SELECT product_category_name_english,COUNT(DISTINCT seller_id),COUNT(*) FROM category_translation JOIN products USING(product_category_name) JOIN order_items USING(product_id) JOIN orders USING(order_id) WHERE order_status='delivered' GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": "EXT-24",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "各买家州的已签收订单中，只保留至少20个已签收订单的州。列出州、已签收单量、平均评分（两位小数），先按均分升序，再按州升序。",
+    "gold_sql": "SELECT customer_state,COUNT(DISTINCT order_id),ROUND(AVG(review_score),2) av FROM customers JOIN orders USING(customer_id) LEFT JOIN order_reviews USING(order_id) WHERE order_delivered_customer_date IS NOT NULL GROUP BY customer_state HAVING COUNT(DISTINCT order_id)>=20 ORDER BY av,customer_state"
+  },
+  {
+    "id": "EXT-25",
+    "kind": "new",
+    "difficulty": "moderate",
+    "question": "逐州统计客户中有多少条 customer_id 记录，多少个不同的自然人（按 customer_unique_id 去重），两个计数都要。返回州、记录数、自然人数，按州升序。",
+    "gold_sql": "SELECT customer_state,COUNT(customer_id),COUNT(DISTINCT customer_unique_id) FROM customers GROUP BY customer_state ORDER BY customer_state"
+  },
+  {
+    "id": "EXT-26",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "所有订单按支付流水笔数分组，依次输出每单支付笔数、对应订单数、平均每单实付（合并全部流水，保留两位小数），按支付笔数升序。",
+    "gold_sql": "SELECT k,COUNT(*),ROUND(AVG(t),2) FROM (SELECT order_id,COUNT(*) k,SUM(payment_value) t FROM order_payments GROUP BY order_id) GROUP BY k ORDER BY k"
+  },
+  {
+    "id": "EXT-27",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "有多少个自然人客户下过不止一笔订单？统计这些复购客户贡献的总订单数。输出复购人数和对应订单总数，不要展示客户标识。",
+    "gold_sql": "SELECT COUNT(*),SUM(n) FROM (SELECT COUNT(DISTINCT order_id) n FROM customers JOIN orders USING(customer_id) GROUP BY customer_unique_id HAVING COUNT(DISTINCT order_id)>1)"
+  },
+  {
+    "id": "EXT-28",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "只考虑用过 voucher 的订单，把这些订单中所有非 voucher 支付流水加总。返回涉及的去重订单数和非券实付合计，两位小数。",
+    "gold_sql": "SELECT COUNT(DISTINCT order_id),ROUND(SUM(payment_value),2) FROM order_payments WHERE payment_type<>'voucher' AND order_id IN (SELECT order_id FROM order_payments WHERE payment_type='voucher')"
+  },
+  {
+    "id": "EXT-29",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "按月展示有效履约GMV及其从首月起的累计值，按下单月升序输出 YYYY-MM、月GMV、累计GMV，金额保留两位。",
+    "gold_sql": "WITH t AS (SELECT substr(order_purchase_timestamp,1,7) m,SUM(price+freight_value) g FROM orders JOIN order_items USING(order_id) WHERE order_status IN ('delivered','shipped') GROUP BY 1) SELECT m,ROUND(g,2),ROUND(SUM(g) OVER (ORDER BY m),2) FROM t ORDER BY m"
+  },
+  {
+    "id": "EXT-30",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "按下单月统计订单数及其相对上一个有订单月份的增减量（本月减上月），首月差值为NULL。输出 YYYY-MM、单量、增减量，按月份升序。",
+    "gold_sql": "WITH q AS (SELECT substr(order_purchase_timestamp,1,7) m,COUNT(*) n FROM orders GROUP BY 1) SELECT m,n,n-LAG(n) OVER(ORDER BY m) FROM q ORDER BY m"
+  },
+  {
+    "id": "EXT-31",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "各卖家中，商品价格高于该卖家自身平均单价的明细有几行？按卖家编号升序输出卖家编号、行数，仅列有符合条件明细的卖家。",
+    "gold_sql": "SELECT seller_id,COUNT(*) FROM order_items i WHERE price>(SELECT AVG(j.price) FROM order_items j WHERE i.seller_id=j.seller_id) GROUP BY seller_id ORDER BY seller_id"
+  },
+  {
+    "id": "EXT-32",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "找出每个买家州的差评订单数最多的卖家（每州只留一个，平手取卖家编号最小者）。仅看有差评的组合。输出买家州、卖家编号、去重差评单数，按州升序。",
+    "gold_sql": "WITH b AS (SELECT customer_state s,seller_id v,COUNT(DISTINCT order_id) n FROM customers JOIN orders USING(customer_id) JOIN order_items USING(order_id) JOIN order_reviews USING(order_id) WHERE review_score<=2 GROUP BY s,v),r AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY s ORDER BY n DESC,v) k FROM b) SELECT s,v,n FROM r WHERE k=1 ORDER BY s"
+  },
+  {
+    "id": "EXT-33",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "每个月有效履约GMV最高的中文品类是什么？按下单月份升序列出 YYYY-MM、中文品类名、GMV（两位小数），并列时选品类名升序第一名。",
+    "gold_sql": "WITH g AS (SELECT substr(order_purchase_timestamp,1,7) m,product_category_name_zh c,SUM(price+freight_value) v FROM orders JOIN order_items USING(order_id) JOIN products USING(product_id) JOIN category_translation USING(product_category_name) WHERE order_status IN ('delivered','shipped') GROUP BY m,c),t AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY m ORDER BY v DESC,c) k FROM g) SELECT m,c,ROUND(v,2) FROM t WHERE k=1 ORDER BY m"
+  },
+  {
+    "id": "EXT-34",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "在已签收订单中，找出延迟率高于全平台已签收订单延迟率的买家州。返回州、延迟率（0到1，四位小数），按州升序，比较时不提前舍入。",
+    "gold_sql": "WITH t AS (SELECT customer_state s,order_delivered_customer_date>order_estimated_delivery_date l FROM customers JOIN orders USING(customer_id) WHERE order_delivered_customer_date IS NOT NULL) SELECT s,ROUND(AVG(l),4) FROM t GROUP BY s HAVING AVG(l)>(SELECT AVG(l) FROM t) ORDER BY s"
+  },
+  {
+    "id": "EXT-35",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "统计各卖家的有效履约GMV以及占平台全部有效履约GMV的比例。输出卖家编号、GMV（两位）、比例（0到1，四位），按卖家编号升序。",
+    "gold_sql": "WITH g AS (SELECT seller_id,SUM(price+freight_value) v FROM order_items JOIN orders USING(order_id) WHERE order_status IN ('delivered','shipped') GROUP BY seller_id) SELECT seller_id,ROUND(v,2),ROUND(v/SUM(v) OVER(),4) FROM g ORDER BY seller_id"
+  },
+  {
+    "id": "EXT-36",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "只统计有评价的订单。各中文品类内，计算平均评分高于全平台所有评价平均分的品类。返回中文品类、平均分（两位）、评价条数，按品类名升序；比较用原始均分。",
+    "gold_sql": "SELECT product_category_name_zh,ROUND(AVG(review_score),2),COUNT(*) FROM products JOIN order_items USING(product_id) JOIN category_translation USING(product_category_name) JOIN order_reviews USING(order_id) GROUP BY product_category_name_zh HAVING AVG(review_score)>(SELECT AVG(review_score) FROM order_reviews) ORDER BY product_category_name_zh"
+  },
+  {
+    "id": "EXT-37",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "只统计同时使用过 credit_card 和 voucher 的订单，按买家州返回州名、去重订单量、全部支付方式合计实付金额（两位），按州升序，不列空组。",
+    "gold_sql": "WITH p AS (SELECT order_id,SUM(payment_value) v FROM order_payments GROUP BY order_id HAVING SUM(payment_type='credit_card')>0 AND SUM(payment_type='voucher')>0) SELECT customer_state, COUNT(*),ROUND(SUM(v),2) FROM p JOIN orders USING(order_id) JOIN customers USING(customer_id) GROUP BY customer_state ORDER BY customer_state"
+  },
+  {
+    "id": "EXT-38",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "按订单状态核对账目。分别按订单先汇总支付金额和商品含运费金额，再按状态输出状态、总实付、商品含运费总额，金额两位，按状态升序，避免组合支付导致重复。",
+    "gold_sql": "WITH p AS (SELECT order_id,SUM(payment_value) v FROM order_payments GROUP BY order_id),i AS (SELECT order_id,SUM(price+freight_value) g FROM order_items GROUP BY order_id) SELECT order_status,ROUND(SUM(v),2),ROUND(SUM(g),2) FROM orders JOIN p USING(order_id) JOIN i USING(order_id) GROUP BY order_status ORDER BY order_status"
+  },
+  {
+    "id": "EXT-39",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "按所有单的订单实付总额从高到低排序，取前5单，平手按订单编号升序。返回订单编号、订单实付总额（两位小数）、该订单支付笔数。",
+    "gold_sql": "SELECT order_id,ROUND(SUM(payment_value),2) v,COUNT(*) FROM order_payments GROUP BY order_id ORDER BY v DESC,order_id LIMIT 5"
+  },
+  {
+    "id": "EXT-40",
+    "kind": "new",
+    "difficulty": "challenging",
+    "question": "找出每个卖家的最高价商品明细（每人只留一条，价格相同按订单编号、明细编号依次升序决胜）。按卖家编号升序输出卖家编号、商品编号、单价。",
+    "gold_sql": "WITH t AS (SELECT seller_id,product_id,price,ROW_NUMBER() OVER(PARTITION BY seller_id ORDER BY price DESC,order_id,order_item_id) k FROM order_items) SELECT seller_id,product_id,price FROM t WHERE k=1 ORDER BY seller_id"
+  }
+]

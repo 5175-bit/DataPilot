@@ -1,0 +1,47 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.jwt_secret
+
+# Python and editor state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+build/
+dist/
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Only the dictionary and evaluation inputs belong in Git.
+/data/*
+!/data/knowledge/
+!/data/evaluation/
+/data/knowledge/*
+!/data/knowledge/metrics_dictionary.md
+/data/evaluation/*
+!/data/evaluation/bird_sql_cases.json
+!/data/evaluation/expanded_sql_cases.json
+!/data/evaluation/sql_unseen_cases.json
+!/data/evaluation/rag_golden.json
+!/data/evaluation/rag_dev.json
+!/data/evaluation/rag_unseen.json
+*.db
+*.db-*
+*.sqlite*
+*.csv
+*.zip
+*.safetensors
+*.onnx

@@ -1,0 +1,37 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: datapilot
+      POSTGRES_PASSWORD: datapilot_dev_password
+      POSTGRES_DB: datapilot
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - datapilot_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datapilot -d datapilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATAPILOT_DATA_DIR: /app/state
+      DATAPILOT_DATABASE_URL: postgresql+psycopg://datapilot:datapilot_dev_password@db:5432/datapilot
+      DATAPILOT_LLM_MODE: ${DATAPILOT_LLM_MODE:-mock}
+      DATAPILOT_LLM_BASE_URL: ${DATAPILOT_LLM_BASE_URL:-https://api.deepseek.com/v1}
+      DATAPILOT_LLM_API_KEY: ${DATAPILOT_LLM_API_KEY:-}
+      DATAPILOT_LLM_MODEL: ${DATAPILOT_LLM_MODEL:-deepseek-chat}
+    volumes:
+      - datapilot_state:/app/state
+    ports:
+      - "127.0.0.1:8090:8090"
+
+volumes:
+  datapilot_pgdata:
+  datapilot_state:

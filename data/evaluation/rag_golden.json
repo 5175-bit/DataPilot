@@ -1,0 +1,20 @@
+[
+  {"id": "M01", "query": "平台标准 GMV 是否包含已取消 canceled 的订单？", "expected": ["MET-001"], "question_type": "术语直问"},
+  {"id": "M02", "query": "分析品类定价时应该用净商品销售额还是含运费总额？", "expected": ["MET-002"], "question_type": "术语直问"},
+  {"id": "M03", "query": "差评率和客户满意度均分的分母怎么处理没评价的在途单？", "expected": ["MET-003"], "question_type": "边界条件"},
+  {"id": "M04", "query": "怎么判断一笔订单是否属于物流延迟签收 Late Delivery？", "expected": ["MET-004"], "question_type": "术语直问"},
+  {"id": "M05", "query": "运费占商品单价超过多少比例算高运费负担订单？", "expected": ["MET-005"], "question_type": "术语直问"},
+  {"id": "M06", "query": "订单取消率的标准统计公式是什么？", "expected": ["MET-006"], "question_type": "术语直问"},
+  {"id": "M07", "query": "算客单价 AOV 时一张订单有多条优惠券支付怎么防止重复放大？", "expected": ["MET-007"], "question_type": "边界条件"},
+  {"id": "M08", "query": "两组指标均值差异做 Welch 双样本 t 检验 p 值小于多少才算显著？", "expected": ["MET-008"], "question_type": "术语直问"},
+  {"id": "M09", "query": "皮尔逊相关系数多大且 p 值多少才能拒绝原假设？", "expected": ["MET-008"], "question_type": "术语直问"},
+  {"id": "M10", "query": "异常确认后怎么做帕累托二八贡献度拆解定位重灾区？", "expected": ["MET-009"], "question_type": "术语直问"},
+  {"id": "M11", "query": "为什么不能分析上个月的广告投放 ROI 和商品毛利润？", "expected": ["MET-010"], "question_type": "术语直问"},
+  {"id": "M12", "query": "数据库里有没有客服聊天记录或竞品降价监控数据？", "expected": ["MET-010"], "question_type": "干扰信息"},
+  {"id": "M13", "query": "SQLGlot 语法树审查允许访问 users 账号表或执行 DELETE 吗？", "expected": ["MET-011"], "question_type": "术语直问"},
+  {"id": "M14", "query": "单次只读 SQL 默认强制限制最多返回多少行？", "expected": ["MET-011"], "question_type": "术语直问"},
+  {"id": "M15", "query": "customer_unique_id 和邮编为什么不能直接 SELECT 明文拉取？", "expected": ["MET-012"], "question_type": "术语直问"},
+  {"id": "M16", "query": "确需导出底层客户敏感明细 CSV 需要经过谁的 HITL 审批？", "expected": ["MET-012"], "question_type": "术语直问"},
+  {"id": "M17", "query": "MET-004 延迟签收率只针对哪类订单计算？", "expected": ["MET-004"], "question_type": "术语直问"},
+  {"id": "M18", "query": "为什么不能直接把统计相关性当成因果结论？", "expected": ["MET-008", "MET-010"], "question_type": "多文档"}
+]
