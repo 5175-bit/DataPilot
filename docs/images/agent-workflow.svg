@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 553" width="1080" height="553" role="img" aria-labelledby="title desc">
+  <title id="title">DataPilot 云端 Agent 工作流</title>
+  <desc id="desc">输入经过护栏和上下文处理，模型按需执行串行工具或并行查询，复核证据后输出流式报告。敏感导出单独等待人工审批，决定返回原任务。LangGraph 检查点保存执行状态。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M1 1 7 4 1 7Z" fill="#48647e"/>
+    </marker>
+    <marker id="loop" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1 1 7 4 1 7Z" fill="#087c76"/>
+    </marker>
+    <style>
+      text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#102b45}
+      .title{font-size:23px;font-weight:700}
+      .body{font-size:18px;fill:#405871}
+      .tag{font-size:16px;font-weight:700;letter-spacing:1.4px;fill:#126f6b}
+      .light{fill:#fff}
+      .sub{fill:#c1ddf9}
+      .amber{fill:#97540a}
+      .edge{fill:none;stroke:#48647e;stroke-width:2.5;marker-end:url(#arrow)}
+      .back{fill:none;stroke:#087c76;stroke-width:2.4;stroke-dasharray:7 5;marker-end:url(#loop)}
+      .card{fill:#fff;stroke:#ccdae6;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1080" height="553" rx="22" fill="#f3f7fb"/>
+  <rect class="card" x="28" y="29" width="294" height="133" rx="15"/>
+  <rect fill="#102c48" x="375" y="29" width="330" height="133" rx="15"/>
+  <rect class="card" x="758" y="29" width="294" height="133" rx="15"/>
+  <path class="edge" d="M322 95H372"/>
+  <path class="edge" d="M705 95H755"/>
+  <text x="175" y="63" class="tag">FASTAPI</text>
+  <text x="175" y="102" class="title">接收分析问题</text>
+  <text x="175" y="136" class="body">输入护栏 · 会话上下文</text>
+  <text x="540" y="63" class="tag sub">LANGGRAPH</text>
+  <text x="540" y="102" class="title light">模型规划与证据复核</text>
+  <text x="540" y="136" class="body sub">选择工具、补查或总结</text>
+  <text x="905" y="63" class="tag">SSE</text>
+  <text x="905" y="102" class="title">流式返回报告</text>
+  <text x="905" y="136" class="body">假设卡片 · 指标引用 · 执行记录</text>
+  <g fill="none" stroke="#48647e" stroke-width="2.5">
+    <path d="M518 162V211H152V263M518 211H553M573 211H882V263"/>
+    <path class="edge" d="M152 248V267"/>
+    <path class="edge" d="M518 211V267"/>
+    <path class="edge" d="M882 248V267"/>
+  </g>
+  <g stroke="#087c76" stroke-width="2.4" stroke-dasharray="7 5" fill="none">
+    <path d="M198 269V237H508M528 237H872M892 237H928V269M563 269V237"/>
+    <path class="back" d="M563 237V165"/>
+  </g>
+  <path class="edge" d="M89 189H135"/>
+  <path class="back" d="M798 189H745"/>
+  <text x="194" y="195" class="body">按需调用</text>
+  <text x="905" y="195" style="font-size:18px;fill:#087c76">返回证据或审批决定</text>
+  <rect x="28" y="269" width="294" height="169" rx="15" class="card"/>
+  <rect x="375" y="269" width="330" height="169" rx="15" fill="#e1f5f1" stroke="#90cfc5" stroke-width="1.5"/>
+  <rect x="758" y="269" width="294" height="169" rx="15" fill="#fff7e9" stroke="#eccd9e" stroke-width="1.5"/>
+  <text x="175" y="304" class="tag">TOOLS</text>
+  <text x="175" y="344" class="title">串行工具调用</text>
+  <text x="175" y="380" class="body">指标检索 · 只读 SQL</text>
+  <text x="175" y="409" class="body">统计检验 · 记录假设</text>
+  <text x="540" y="304" class="tag">SEND</text>
+  <text x="540" y="344" class="title">并行只读分析</text>
+  <text x="540" y="380" class="body">首次分发 2–4 个独立任务</text>
+  <text x="540" y="409" class="body">分支重试 · 汇总结果 · 按需补查</text>
+  <text x="905" y="304" class="tag amber">INTERRUPT / RESUME</text>
+  <text x="905" y="344" class="title">敏感导出审批</text>
+  <text x="905" y="380" class="body">挂起任务 · 主管批准或驳回</text>
+  <text x="905" y="409" class="body">沿用原会话和已收集的证据</text>
+  <rect x="28" y="463" width="1024" height="65" rx="14" fill="#e3ebf4"/>
+  <text x="175" y="503" style="font-size:19px;font-weight:700">状态与恢复</text>
+  <path stroke="#adc0d4" stroke-width="1.5" d="M322 480V511"/>
+  <text x="686" y="503" class="body">业务库保存会话和审批记录，SQLite 检查点保存可恢复的执行状态</text>
+</svg>
